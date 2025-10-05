@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Create a New Post</h1>
+    <form action="/newpost" method="POST">
+        <label for="username">Username:</label><br>
+        <input  class = "user" type="text" id="username" name="username" required><br><br>
+        
+        <label for="image">Image URL:</label><br>
+        <input class="img" type="text" id="image" name="image" required><br><br>
+        
+        <label for="caption">Caption:</label><br>
+        <textarea class="caption" id="caption" name="caption" rows="4" cols="50" required></textarea><br><br>
+        
+        <button  class="btn"type="submit">Post</button>
+    </form>
+</body>
+</html>

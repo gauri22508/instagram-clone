@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Clone</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1> Mini Instagram</h1>
+    
+    <h2 class="posts">Posts</h2>
+    <%for(post of posts){%>
+        
+        <div  class="div">
+
+            <h2 class="user"><%= post.username %></h2>
+            <img  class="img" src="<%= post.image %>" alt="Post Image">
+            <h5 class="caption"><%= post.caption %></h5>
+
+           <form action="/like/<%=post.id%>" method="GET">
+            <button class="btn" type="submit">like</button><%=post.likes%>
+              </form>&nbsp;
+                
+            
+        <a href="/posts/<%=post.id%>"> See in Detail</a>&nbsp;<br>
+        <a href="/posts/<%=post.id%>/edit"> Edit Post</a>&nbsp;
+
+        <form action="/posts/<%=post.id%>?_method=DELETE" method="POST">
+            <button class="btn" type="submit">Delete Post</button>
+              </form>&nbsp;
+        
+            </div>
+    <%  };%>
+    <form action="/newpost" method="GET">
+        <button class="btn" type="submit">Create New Post</button>
+        </form> &nbsp;
+</body>
+</html>

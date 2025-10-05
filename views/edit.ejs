@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit the post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Here you can Edit our post </h1>
+    
+    <p>Post id:<%=post.id%></p>
+    <p>Post username  :@<%=post.username%></p>
+   <form  action="/posts/<%=post.id%>?_method=PATCH "method="post">
+
+    <lable for="username">Edit Username:</lable><br>
+    <input  class="user"type="text" name="username" value="<%=post.username%>"><br>
+
+    <lable for="image">Edit Image URL:</lable><br>
+    <input  class="img"type="text" name="image" value="<%=post.image%>"><br>
+
+    <label for="content">Edit Caption:</label><br>
+    <textarea  class="caption"rows="10" cols="35" name="caption"><%=post.caption%></textarea>
+
+        <button  class="btn" type="submit">Update Post</button> </form> 
+</body>
+</html>

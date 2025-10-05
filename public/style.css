@@ -1,0 +1,216 @@
+
+/* style.css - Instagram Clone Styling (Updated for Better Display Without HTML Changes) */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #fafafa; /* Instagram's light gray background */
+    color: #262626;
+    line-height: 1.5;
+    max-width: 614px; /* Center the entire page like Instagram feed */
+    margin: 0 auto; /* Center the body */
+    padding: 0 20px; /* Add side padding for mobile/responsiveness */
+    overflow-x: hidden;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 300;
+    color: #262626;
+    margin: 30px 0 20px;
+    letter-spacing: -0.5px;
+}
+
+/* Posts Section Header */
+h2.posts {
+    font-size: 24px;
+    font-weight: 400;
+    color: #8e8e8e;
+    margin: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #dbdbdb;
+    padding-bottom: 10px;
+}
+
+/* Individual Post Containers */
+.div {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); /* Subtle shadow like Instagram */
+    width: 100%; /* Ensure full width within body */
+}
+
+/* Username */
+.user {
+    font-size: 14px;
+    font-weight: 600;
+    color: #262626;
+    padding: 12px 16px 0;
+    margin-bottom: 8px;
+}
+
+/* Post Image */
+.img {
+    width: 100%;
+    height: auto;
+    max-height: 614px; /* Prevent overly tall images */
+    object-fit: cover;
+    display: block;
+    border-radius: 0; /* Flat top/bottom for feed style */
+}
+
+/* Caption */
+.caption {
+    font-size: 14px;
+    color: #262626;
+    padding: 8px 16px 16px;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* Action Buttons and Links - Improved Layout */
+.div > form,
+.div > a {
+    display: inline-block;
+    margin: 0 8px 8px 16px;
+    vertical-align: middle;
+}
+
+.btn {
+    background: none;
+    border: none;
+    color: #0095f6; /* Instagram link blue */
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 0;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.btn:hover,
+a:hover {
+    color: #262626;
+}
+
+.btn:active {
+    opacity: 0.7;
+}
+
+/* Like Button Specific - Add heart icon via content */
+.like-btn::after {
+    content: ' 💖';
+    margin-left: 4px;
+}
+
+/* Apply to the like button specifically */
+.div form[action*="/like"] .btn {
+    position: relative;
+}
+
+.div form[action*="/like"] .btn::after {
+    content: ' 💖';
+    margin-left: 4px;
+}
+
+/* Delete Button Specific */
+.div form[action*="/posts/"] .btn {
+    color: #ed4956; /* Red for delete, like Instagram's remove */
+}
+
+/* Links */
+a {
+    color: #0095f6;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Handle manual spacing in HTML - Replace <br> and &nbsp; with better flow */
+.div br {
+    display: none; /* Remove manual line breaks for cleaner layout */
+}
+
+/* New Post Button - Center it */
+form[action="/newpost"] {
+    text-align: center;
+    margin: 20px 0;
+    display: block;
+    width: 100%;
+}
+
+form[action="/newpost"] .btn {
+    background-color: #0095f6;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 14px;
+}
+
+form[action="/newpost"] .btn:hover {
+    background-color: #0077b5;
+}
+
+/* Ensure forms are inline where needed */
+form {
+    display: inline-block; /* Default for post actions */
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+    body {
+        padding: 0 10px;
+        max-width: 100%;
+    }
+    
+    h1 {
+        font-size: 28px;
+        margin: 20px 0 15px;
+    }
+    
+    h2.posts {
+        font-size: 20px;
+        margin: 15px 0 8px;
+    }
+    
+    .div {
+        margin-bottom: 20px;
+        border-radius: 8px; /* Slightly more rounded on mobile */
+    }
+    
+    .img {
+        max-height: 400px;
+    }
+    
+    /* Stack actions on small screens if needed */
+    .div > form,
+    .div > a {
+        display: block;
+        margin: 8px 0;
+        text-align: left;
+    }
+}
+
+/* Fix for like count display */
+.div form[action*="/like"] {
+    margin-right: 10px;
+}
